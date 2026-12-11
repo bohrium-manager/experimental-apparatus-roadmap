@@ -1,0 +1,10 @@
+# Python 3.10+; mandatory for measured font variants, glyph coverage and text bounds.
+Pillow>=10,<13
+fonttools>=4.50,<5
+
+# Optional preferred SVG renderer. A real LibreOffice+Poppler fallback is reported when unavailable.
+cairosvg>=2.7,<3
+
+# External system commands detected at runtime, not pip-installed here:
+# Fontconfig (fc-match); Poppler (pdftotext, pdfinfo, pdftoppm, pdffonts).
+# LibreOffice is required only by the tested native-SVG-to-PDF fallback.

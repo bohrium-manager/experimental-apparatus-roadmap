@@ -1,0 +1,7 @@
+{
+  "case_id": "SYN-BIOLOGICAL-INTERFACE",
+  "title": "Synthetic regions, membrane and markers",
+  "output_contract": ["case_id", "status", "editable_source", "export_artifact", "content_map", "compliance_checks", "exceptions"],
+  "labels": {"synthetic": true, "formal_case": false},
+  "task": "Exercise generic biological regions and relation markers. This is not a real pathway, an organism assertion, or any organizer case."
+}

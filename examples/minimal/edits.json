@@ -1,0 +1,23 @@
+{
+  "operations": [
+    {
+      "op": "set_node_label",
+      "target": "P1",
+      "value": "Pump P-01",
+      "reason": "Use the full English equipment name already present in the synthetic source after the complete Chinese-label layout",
+      "evidence": [{"source":"S1","locator":"sources.txt#line=3-3","quote":"Pump P-01"}]
+    },
+    {
+      "op": "set_fill",
+      "target": "P1",
+      "value": "#e8f3fb",
+      "reason": "Synthetic visual-only edit"
+    },
+    {
+      "op": "set_stroke",
+      "target": "F1",
+      "value": "#c34a36",
+      "reason": "Change the complete transports relation type consistently across its edges, arrowheads and legend"
+    }
+  ]
+}

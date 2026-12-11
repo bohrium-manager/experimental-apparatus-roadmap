@@ -1,0 +1,33 @@
+{
+  "schema_version": "experimental-apparatus-route/v1",
+  "case_id": "SYN-BIOLOGICAL-INTERFACE",
+  "title": "合成生物区域图（仅接口测试）",
+  "sources": [{"id":"S1","path":"sources.txt","sha256":"1d8b0f90fd961c142c6d5f16f092c98ff715711699dc3e2b99ffd211370fced2","version":null}],
+  "entities": [
+    {"id":"L","label":"Ligand L (SYN)","kind":"small_molecule","evidence":[{"source":"S1","locator":"sources.txt#line=2-2","quote":"Ligand L (SYN)"}]},
+    {"id":"R","label":"Receptor R (SYN)","kind":"protein","evidence":[{"source":"S1","locator":"sources.txt#line=3-3","quote":"Receptor R (SYN)"}]},
+    {"id":"K","label":"Kinase K (SYN)","kind":"protein","evidence":[{"source":"S1","locator":"sources.txt#line=4-4","quote":"Kinase K (SYN)"}]},
+    {"id":"G","label":"Gene G (SYN)","kind":"gene","evidence":[{"source":"S1","locator":"sources.txt#line=4-4","quote":"Gene G (SYN)"}]}
+  ],
+  "regions": [
+    {"id":"cytosol","label":"胞质（合成）","kind":"compartment","order":1,"evidence":[{"source":"S1","locator":"sources.txt#line=9-9","quote":"cytosol （胞质）"}]},
+    {"id":"membrane","label":"膜（合成）","kind":"membrane","order":2,"evidence":[{"source":"S1","locator":"sources.txt#line=9-9","quote":"membrane （膜）"}]},
+    {"id":"external_space","label":"胞外区（合成）","kind":"compartment","order":3,"evidence":[{"source":"S1","locator":"sources.txt#line=9-9","quote":"external space （胞外区）"}]}
+  ],
+  "localizations": [
+    {"entity":"L","region":"external_space","placement":"inside","evidence":[{"source":"S1","locator":"sources.txt#line=2-2","quote":"The synthetic external space contains Ligand L (SYN)"}]},
+    {"entity":"R","region":"membrane","placement":"membrane","evidence":[{"source":"S1","locator":"sources.txt#line=3-3","quote":"The synthetic membrane contains one transmembrane Receptor R (SYN)"}]},
+    {"entity":"K","region":"cytosol","placement":"inside","evidence":[{"source":"S1","locator":"sources.txt#line=4-4","quote":"The synthetic cytosol contains Kinase K (SYN)"}]},
+    {"entity":"G","region":"cytosol","placement":"inside","evidence":[{"source":"S1","locator":"sources.txt#line=4-4","quote":"The synthetic cytosol contains Kinase K (SYN) and Gene G (SYN)"}]}
+  ],
+  "relations": [
+    {"id":"B1","source":"L","target":"R","type":"binds","direction":"undirected","label":"binds (synthetic)","evidence":[{"source":"S1","locator":"sources.txt#line=5-5","quote":"Ligand L (SYN) binds Receptor R (SYN)"}]},
+    {"id":"A1","source":"R","target":"K","type":"activates","direction":"forward","label":"activates (synthetic)","evidence":[{"source":"S1","locator":"sources.txt#line=6-6","quote":"Receptor R (SYN) activates Kinase K (SYN)"}]},
+    {"id":"A2","source":"K","target":"G","type":"activates","direction":"forward","label":"activates (synthetic)","evidence":[{"source":"S1","locator":"sources.txt#line=7-7","quote":"Kinase K (SYN) activates Gene G (SYN)"}]},
+    {"id":"I1","source":"G","target":"K","type":"inhibits","direction":"forward","label":"inhibits (synthetic feedback)","evidence":[{"source":"S1","locator":"sources.txt#line=8-8","quote":"Gene G (SYN) inhibits Kinase K (SYN)"}]}
+  ],
+  "groups": [],
+  "legend_title": "Synthetic biological notation (interface only)",
+  "notes": "Fictional labels and relations for generic schema/layout tests only; not actual biology, case-specific observations, or a pathway design.",
+  "canvas": {"width":1200}
+}

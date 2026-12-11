@@ -1,0 +1,64 @@
+{
+  "schema_version": "experimental-apparatus-route/v1",
+  "case_id": "SYN-APPARATUS-MINIMAL",
+  "title": "Synthetic apparatus with port map and source-data chart",
+  "sources": [{"id":"S1","path":"sources.txt","sha256":"f7adc843bea2ac344557d8738ac9e5a9315e50957c984e6203db58b89da46a9b","version":null},{"id":"S2","path":"measurements.csv","sha256":"c22fa4a7c5ee2d2e63278b234702fd937e4b30922d85ff66d2291930d875842b","version":null}],
+  "entities": [
+    {
+      "id":"FT1","label":"Feed tank FT-01","kind":"tank","step":1,"color":"#fff4df","evidence":[{"source":"S1","locator":"sources.txt#line=2-2","quote":"Feed tank FT-01"}],
+      "ports":[
+        {"id":"out","label":"out","side":"east","offset":0.35,"direction":"out","evidence":[{"source":"S1","locator":"sources.txt#line=2-2","quote":"FT-01 has an outlet"}]},
+        {"id":"return","label":"return","side":"west","offset":0.35,"direction":"in","evidence":[{"source":"S1","locator":"sources.txt#line=5-5","quote":"FT-01 return inlet"}]}
+      ]
+    },
+    {
+      "id":"P1","label":"泵 P-01（合成）","kind":"pump","step":2,"color":"#d8eef8","evidence":[{"source":"S1","locator":"sources.txt#line=15-15","quote":"“泵 P-01（合成）”对应 Pump P-01"}],
+      "ports":[
+        {"id":"in","label":"in","side":"west","offset":0.35,"direction":"in","evidence":[{"source":"S1","locator":"sources.txt#line=2-2","quote":"P-01 inlet"}]},
+        {"id":"out","label":"out","side":"east","offset":0.35,"direction":"out","evidence":[{"source":"S1","locator":"sources.txt#line=3-3","quote":"P-01 has an outlet"}]},
+        {"id":"control","label":"control","side":"north","offset":0.5,"direction":"signal","evidence":[{"source":"S1","locator":"sources.txt#line=6-6","quote":"P-01 control inlet"}]}
+      ]
+    },
+    {
+      "id":"R1","label":"Reactor R-01","kind":"reactor","step":3,"color":"#e5f4e4","evidence":[{"source":"S1","locator":"sources.txt#line=3-3","quote":"Reactor R-01"}],
+      "ports":[
+        {"id":"in","label":"in","side":"west","offset":0.35,"direction":"in","evidence":[{"source":"S1","locator":"sources.txt#line=3-3","quote":"R-01 inlet"}]},
+        {"id":"out","label":"out","side":"east","offset":0.35,"direction":"out","evidence":[{"source":"S1","locator":"sources.txt#line=4-4","quote":"R-01 has an outlet"}]},
+        {"id":"recycle","label":"recycle","side":"south","offset":0.5,"direction":"out","evidence":[{"source":"S1","locator":"sources.txt#line=5-5","quote":"R-01 recirculation outlet"}]}
+      ]
+    },
+    {
+      "id":"W1","label":"Waste unit W-01","kind":"waste","step":4,"color":"#f8e0e0","evidence":[{"source":"S1","locator":"sources.txt#line=4-4","quote":"Waste unit W-01"}],
+      "ports":[{"id":"in","label":"waste in","side":"west","offset":0.5,"direction":"in","evidence":[{"source":"S1","locator":"sources.txt#line=4-4","quote":"W-01 inlet"}]}]
+    },
+    {
+      "id":"C1","label":"Controller C-01","kind":"controller","step":5,"color":"#eee1f8","evidence":[{"source":"S1","locator":"sources.txt#line=6-6","quote":"Controller C-01"}],
+      "ports":[{"id":"signal","label":"signal","side":"south","offset":0.5,"direction":"signal","evidence":[{"source":"S1","locator":"sources.txt#line=6-6","quote":"information signal"}]}]
+    }
+  ],
+  "regions": [
+    {"id":"control_area","label":"Control area","kind":"zone","order":1,"evidence":[{"source":"S1","locator":"sources.txt#line=13-13","quote":"control area"}]},
+    {"id":"feed","label":"Stage 1 — Feed","kind":"stage","order":2,"evidence":[{"source":"S1","locator":"sources.txt#line=7-7","quote":"Stage 1 is Feed"}]},
+    {"id":"reaction","label":"Stage 2 — Reaction","kind":"stage","order":3,"evidence":[{"source":"S1","locator":"sources.txt#line=8-8","quote":"Stage 2 is Reaction"}]}
+  ],
+  "localizations": [
+    {"entity":"C1","region":"control_area","placement":"inside","evidence":[{"source":"S1","locator":"sources.txt#line=13-13","quote":"Controller C-01 is step 5 in the control area"}]},
+    {"entity":"FT1","region":"feed","placement":"inside","evidence":[{"source":"S1","locator":"sources.txt#line=9-9","quote":"FT-01 is step 1 in Stage 1"}]},
+    {"entity":"P1","region":"feed","placement":"inside","evidence":[{"source":"S1","locator":"sources.txt#line=10-10","quote":"P-01 is step 2 in Stage 1"}]},
+    {"entity":"R1","region":"reaction","placement":"inside","evidence":[{"source":"S1","locator":"sources.txt#line=11-11","quote":"R-01 is step 3 in Stage 2"}]},
+    {"entity":"W1","region":"reaction","placement":"inside","evidence":[{"source":"S1","locator":"sources.txt#line=12-12","quote":"W-01 is step 4 in Stage 2"}]}
+  ],
+  "relations": [
+    {"id":"F1","source":"FT1","target":"P1","type":"transports","direction":"forward","source_port":"out","target_port":"in","medium":"liquid","label":"liquid feed","evidence":[{"source":"S1","locator":"sources.txt#line=2-2","quote":"FT-01 has an outlet that supplies Pump P-01 inlet"}]},
+    {"id":"F2","source":"P1","target":"R1","type":"transports","direction":"forward","source_port":"out","target_port":"in","medium":"liquid","label":"pumped liquid","evidence":[{"source":"S1","locator":"sources.txt#line=3-3","quote":"P-01 has an outlet that supplies Reactor R-01 inlet"}]},
+    {"id":"F3","source":"R1","target":"W1","type":"transports","direction":"forward","source_port":"out","target_port":"in","medium":"waste","label":"waste","evidence":[{"source":"S1","locator":"sources.txt#line=4-4","quote":"R-01 has an outlet that supplies Waste unit W-01 inlet"}]},
+    {"id":"F4","source":"R1","target":"FT1","type":"transports","direction":"forward","source_port":"recycle","target_port":"return","medium":"recycle","label":"recycle","route":"outer_left","evidence":[{"source":"S1","locator":"sources.txt#line=5-5","quote":"R-01 recirculation outlet returns material to Feed tank FT-01 return inlet"}]},
+    {"id":"D1","source":"C1","target":"P1","type":"controls","direction":"forward","source_port":"signal","target_port":"control","medium":"information","label":"control signal","route":"outer_right","evidence":[{"source":"S1","locator":"sources.txt#line=6-6","quote":"Controller C-01 sends an information signal to Pump P-01 control inlet"}]}
+  ],
+  "datasets": [{"id":"DEMO_DATA","source":"S2","columns":{"label":"phase","x":"time_h","y":"rate","error_plus":"sd","error_minus":"sd"},"select_rows":[2,3,4,5]}],
+  "charts": [{"id":"DEMO_CHART","kind":"line","dataset":"DEMO_DATA","title":"合成接口数据图（非实验结果）","x_label":"时间","y_label":"示例速率","x_unit":"h","y_unit":"synthetic-unit","error_kind":"sd","series_by":"phase","width":650,"height":320,"evidence":[{"source":"S2","locator":"measurements.csv#line=2-5","quote":"SYNTHETIC-INTERFACE-NOT-EXPERIMENT,对照,0,1.20,0.06"},{"source":"S1","locator":"sources.txt#line=16-16","quote":"The data in measurements.csv are synthetic interface-test values"}]}],
+  "groups": [],
+  "legend_title": "Synthetic apparatus notation",
+  "notes": "Synthetic interface example only; never an apparatus design instruction.",
+  "layout": {"node_gap":42,"rank_gap":105}
+}

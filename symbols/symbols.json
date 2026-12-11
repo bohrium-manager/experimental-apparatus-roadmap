@@ -1,0 +1,34 @@
+{
+  "schema_version": "experimental-apparatus-symbols/v1",
+  "palette": {
+    "background": "#FFFFFF",
+    "text": "#172033",
+    "muted": "#5B6474",
+    "node_fill": "#F5F8FC",
+    "node_stroke": "#34495E",
+    "group_fill": "#F8FAFC",
+    "group_stroke": "#7A8699",
+    "activates": "#2166AC",
+    "inhibits": "#B2182B",
+    "binds": "#4D4D4D",
+    "modifies": "#7B3294",
+    "controls": "#D97706",
+    "transports": "#008837",
+    "precedes": "#2166AC",
+    "indirect": "#7570B3",
+    "associated": "#4D4D4D",
+    "unknown": "#8A6D1A"
+  },
+  "relations": {
+    "activates": {"marker": "arrow", "dash": null, "legend": "activation"},
+    "inhibits": {"marker": "bar", "dash": null, "legend": "inhibition"},
+    "binds": {"marker": "none", "dash": null, "legend": "binding"},
+    "modifies": {"marker": "arrow", "dash": null, "legend": "modification"},
+    "controls": {"marker": "arrow", "dash": "3,3", "legend": "control / information signal"},
+    "transports": {"marker": "arrow", "dash": "7,4", "legend": "transport"},
+    "precedes": {"marker": "arrow", "dash": null, "legend": "temporal order"},
+    "indirect": {"marker": "arrow", "dash": "7,4", "legend": "indirect relation"},
+    "associated": {"marker": "none", "dash": "3,3", "legend": "association (non-causal)"},
+    "unknown": {"marker": "none", "dash": "5,4", "legend": "direction unknown"}
+  }
+}

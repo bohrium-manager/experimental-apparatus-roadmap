@@ -1,0 +1,16 @@
+SYNTHETIC INTERFACE ONLY: this is not a physical apparatus design or fixed case.
+Feed tank FT-01 has an outlet that supplies Pump P-01 inlet in the synthetic example.
+Pump P-01 has an outlet that supplies Reactor R-01 inlet in the synthetic example.
+Reactor R-01 has an outlet that supplies Waste unit W-01 inlet in the synthetic example.
+Reactor R-01 recirculation outlet returns material to Feed tank FT-01 return inlet in the synthetic example.
+Controller C-01 sends an information signal to Pump P-01 control inlet in the synthetic example.
+Stage 1 is Feed in the synthetic example.
+Stage 2 is Reaction in the synthetic example.
+FT-01 is step 1 in Stage 1 in the synthetic example.
+P-01 is step 2 in Stage 1 in the synthetic example.
+R-01 is step 3 in Stage 2 in the synthetic example.
+W-01 is step 4 in Stage 2 in the synthetic example.
+Controller C-01 is step 5 in the control area in the synthetic example.
+All equipment identifiers, steps, ports and connections are invented for interface tests only.
+本示例中“泵 P-01（合成）”对应 Pump P-01，仅用于中文编辑测试。
+The data in measurements.csv are synthetic interface-test values, not experimental measurements; phase is 分组, time_h is 时间（h), rate is 示例速率（synthetic-unit), and sd means 标准差（SD).

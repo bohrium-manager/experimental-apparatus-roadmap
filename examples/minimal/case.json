@@ -1,0 +1,7 @@
+{
+  "case_id": "SYN-APPARATUS-MINIMAL",
+  "title": "Synthetic apparatus ports and recycle",
+  "output_contract": ["case_id", "status", "editable_source", "export_artifact", "content_map", "compliance_checks", "exceptions"],
+  "labels": {"synthetic": true, "formal_case": false},
+  "task": "Build the disclosed synthetic line with port-aligned recycle and controller; then apply edits.json and export a real PDF and 300-dpi PNG."
+}

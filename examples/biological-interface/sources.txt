@@ -1,0 +1,9 @@
+SYNTHETIC INTERFACE ONLY: all labels and relations are fictional test input, not real biological knowledge or a formal case.
+The synthetic external space contains Ligand L (SYN).
+The synthetic membrane contains one transmembrane Receptor R (SYN).
+The synthetic cytosol contains Kinase K (SYN) and Gene G (SYN).
+Ligand L (SYN) binds Receptor R (SYN) in this synthetic input.
+Receptor R (SYN) activates Kinase K (SYN) in this synthetic input.
+Kinase K (SYN) activates Gene G (SYN) in this synthetic input.
+Gene G (SYN) inhibits Kinase K (SYN) in this synthetic input as a test-only feedback relation.
+The synthetic cytosol （胞质）, membrane （膜） and external space （胞外区） are diagram regions, not a source of inferred cell organization.
